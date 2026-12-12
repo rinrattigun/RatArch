@@ -330,9 +330,15 @@ html:not(.ratlab-editor) #styles{display:none!important}
 #archiveDataDialog::backdrop{background:#0009}
 #archiveDataDialog .archive-data-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 18px;background:#151515;color:white}
 #archiveDataDialog h2{margin:0;font:800 16px Arial,sans-serif;letter-spacing:.04em}
-#archiveDataDialog .archive-data-close{color:white;background:transparent;font:24px/1 Arial,sans-serif;padding:4px 8px;cursor:pointer}
-#archiveDataDialog .archive-data-body{padding:14px;display:grid;gap:8px}
-#archiveDataDialog .archive-data-item{display:grid;gap:5px;text-align:left;width:100%;padding:12px 14px;border:1px solid #c8c8c8;border-radius:4px;background:#fff;color:#151515;cursor:pointer}
+#archiveDataDialog .archive-data-close{position:static;inset:auto;flex:0 0 34px;width:34px;height:34px;display:grid;place-items:center;color:white;background:transparent;border:1px solid #ffffff55;border-radius:4px;font:26px/1 Arial,sans-serif;padding:0;cursor:pointer}
+#archiveDataDialog .archive-data-close:hover{background:#b71e2a;border-color:#b71e2a}
+#archiveDataDialog button:focus-visible{outline:2px solid #b71e2a;outline-offset:2px}
+#archiveDataDialog .archive-data-body{padding:14px;display:grid;gap:10px}
+#archiveDataDialog .archive-data-intro{margin:0 0 2px;font:13px/1.5 Arial,sans-serif;color:#333}
+#archiveDataDialog .archive-data-warning{margin:0;padding:10px 12px;border-left:3px solid #b71e2a;background:#b71e2a0a;color:#8e1925;font:12px/1.5 Arial,sans-serif}
+#archiveDataDialog .archive-data-item[data-risk='true']{border-left:3px solid #b71e2a}
+#archiveDataDialog{max-height:calc(100dvh - 24px);overflow:auto}
+#archiveDataDialog .archive-data-item{position:static;inset:auto;display:grid;gap:5px;text-align:left;width:100%;padding:12px 14px;border:1px solid #c8c8c8;border-radius:4px;background:#fff;color:#151515;cursor:pointer}
 #archiveDataDialog .archive-data-item strong{font:700 13px Arial,sans-serif}
 #archiveDataDialog .archive-data-item span{font:12px/1.4 Arial,sans-serif;color:#666;white-space:normal}
 #archiveDataDialog .archive-data-item:hover{border-color:var(--red)}
@@ -606,16 +612,20 @@ $('#accessButton').onclick=()=>{if(cloudKey)logoutCloud();else{$('#accessError')
 $('#accessClose').onclick=()=>{if(!cloudBusy)$('#accessDialog').close()};$('#accessDialog').addEventListener('cancel',e=>{if(cloudBusy)e.preventDefault()});$('#accessDialog').addEventListener('close',()=>{$('#accessKey').value=''});$('#accessForm').onsubmit=loginCloud;
 for(const parent of [$('.tools'),$('.inspiration-command')]){const sync=el('button','cloud-editor-only','↻ Обновить');sync.type='button';sync.onclick=refreshCloud;parent.append(sync)}
 /* Keep rare maintenance operations out of the everyday toolbar. */
-const dataDialog=el('dialog','archive-data-dialog');dataDialog.id='archiveDataDialog';dataDialog.setAttribute('aria-labelledby','archiveDataTitle');
+const dataDialog=el('dialog','archive-data-dialog');dataDialog.id='archiveDataDialog';dataDialog.setAttribute('aria-labelledby','archiveDataTitle');dataDialog.setAttribute('aria-describedby','archiveDataIntro');
 const dataHeading=el('div','archive-data-heading'),dataTitle=el('h2','','ДАННЫЕ АРХИВА /');dataTitle.id='archiveDataTitle';
-const dataClose=el('button','archive-data-close','×');dataClose.type='button';dataClose.setAttribute('aria-label','Закрыть');dataClose.onclick=()=>dataDialog.close();dataHeading.append(dataTitle,dataClose);
-const dataBody=el('div','archive-data-body');dataDialog.append(dataHeading,dataBody);document.body.append(dataDialog);
-for(const [title,description,action] of [
- ['Скачать резервную копию','Все стили, арты и избранное одним JSON-файлом.',fullBackup],
- ['Восстановить из копии','Добавить записи из ранее скачанного JSON.',()=>backupInput.click()],
- ['Перенести старую коллекцию из браузера','Одноразовый перенос записей, созданных до подключения облака.',migrateLocal]
+const dataClose=el('button','archive-data-close','×');dataClose.type='button';dataClose.setAttribute('aria-label','Закрыть окно без изменений');dataClose.title='Закрыть';dataClose.autofocus=true;dataClose.onclick=()=>dataDialog.close();dataHeading.append(dataTitle,dataClose);
+const dataBody=el('div','archive-data-body');
+const dataIntro=el('p','archive-data-intro','Служебные операции с библиотекой RAT LAB. Для обычного добавления и редактирования стилей это меню не нужно.');dataIntro.id='archiveDataIntro';
+const dataWarning=el('p','archive-data-warning','ВНИМАНИЕ: восстановление и перенос добавляют записи в общую библиотеку для всех редакторов. Арты могут стать публичными. Повторный импорт может создать дубликаты. Не запускайте эти операции без необходимости.');
+dataBody.append(dataIntro,dataWarning);dataDialog.append(dataHeading,dataBody);document.body.append(dataDialog);
+for(const [title,description,action,warning] of [
+ ['Скачать резервную копию','Скачивает стили, арты и избранное одним JSON-файлом. Библиотека не меняется. Файл содержит закрытые промпты — не публикуйте его.',fullBackup,''],
+ ['Восстановить из копии','Добавляет записи из ранее скачанного JSON в общую библиотеку. Существующие записи не удаляются.',()=>backupInput.click(),'Восстановление изменит общую библиотеку. Используйте его только для нужной резервной копии. Выбрать файл?'],
+ ['Перенести старую коллекцию из браузера','Только для записей, созданных на этом компьютере до подключения облака. Если коллекция уже перенесена, ничего делать не нужно.',migrateLocal,'Перенос нужен только для старой локальной коллекции. Повторный перенос может создать дубликаты. Продолжить?']
 ]){
- const item=el('button','archive-data-item');item.type='button';item.append(el('strong','',title),el('span','',description));item.onclick=()=>{dataDialog.close();if(cloudKey&&!cloudBusy)action()};dataBody.append(item)
+ const item=el('button','archive-data-item');item.type='button';if(warning)item.dataset.risk='true';item.append(el('strong','',title),el('span','',description));
+ item.onclick=()=>{if(!cloudKey||cloudBusy)return;if(warning&&!confirm(warning))return;dataDialog.close();action()};dataBody.append(item)
 }
 for(const parent of [$('.tools'),$('.inspiration-command')]){
  const button=el('button','cloud-editor-only archive-data-button','⋯');button.type='button';button.title='Резервные копии и перенос данных';button.setAttribute('aria-label','Резервные копии и перенос данных');button.setAttribute('aria-haspopup','dialog');button.onclick=()=>{if(cloudKey&&!cloudBusy)dataDialog.showModal()};parent.append(button)
