@@ -343,6 +343,138 @@ html:not(.ratlab-editor) #styles{display:none!important}
 #archiveDataDialog .archive-data-item span{font:12px/1.4 Arial,sans-serif;color:#666;white-space:normal}
 #archiveDataDialog .archive-data-item:hover{border-color:var(--red)}
 #archiveDataDialog .archive-data-item:hover strong{color:var(--red)}
+</style><style>
+/* Responsive RAT LAB: independent phone cover, touch controls and bounded dialogs. */
+@media(max-width:850px){
+  html{scroll-padding-top:100px}
+  body{min-width:0}
+  header{height:auto;min-height:56px;gap:12px;padding:8px 14px;flex-wrap:wrap}
+  header .brand{white-space:nowrap;flex:0 0 auto}
+  header nav{min-width:0;gap:14px;align-items:center;flex:1}
+  header nav a{white-space:nowrap;padding:9px 0}
+  header .cloud-access{max-width:none;min-height:40px;flex:0 0 auto;overflow:visible;text-overflow:clip}
+  body.home-screen{height:100svh;height:100dvh}
+  body.home-screen header{flex:0 0 auto}
+  .catalog,.inspiration{padding:14px 12px 30px}
+  .lab-command{display:flex;flex-direction:column;align-items:stretch;gap:5px;padding:10px}
+  .catalog .tools{min-width:0;width:100%;gap:7px}
+  .catalog .tools input,.inspiration-command input{min-width:0;width:100%;flex:1 1 100%;font-size:16px;min-height:44px}
+  .catalog .tools button,.catalog .tools select,.inspiration-command button{min-height:44px;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+  .catalog .tools button,.catalog .tools select{flex:1 1 auto;padding:10px}
+  .catalog .tools #galleryView,.catalog .tools .archive-data-button,.inspiration-command .archive-data-button{flex:0 0 44px;width:44px;min-width:44px;height:44px}
+  #cloudStatus{font-size:11px;color:#ddd;padding:3px 4px;line-height:1.4;min-width:0}
+  #cloudStatus:empty{display:none}
+  .lab-workspace,.lab-results,.catalog .filterpanel{min-width:0}
+  .catalog .filterpanel{max-height:none;overflow:visible;scroll-margin-top:100px}
+  .filter-choices .tag{min-height:34px}
+  .lab-results-bar,.inspiration-results{flex-wrap:wrap;overflow-wrap:anywhere}
+  .inspiration-command{gap:7px;padding:10px}
+  .inspiration-command button{width:auto;flex:1 1 auto}
+  .inspiration-command{min-width:0}
+  html:not(.ratlab-editor) .inspiration-command{display:none}
+  html.ratlab-editor .inspiration-command{display:flex}
+  .inspiration-caption,.lab-record-info,.lab-record-actions,.footer{min-width:0;overflow-wrap:anywhere}
+  .lab-record-actions,.inspiration-actions,.footer{flex-wrap:wrap}
+  .footer{gap:10px}
+  .lab-record-actions button,.inspiration-actions button{min-height:34px}
+  #galleryMenu{max-width:calc(100vw - 16px);max-height:calc(100dvh - 16px);overflow:auto}
+  #galleryMenu .view-choice{min-height:44px}
+  dialog{max-width:calc(100vw - 20px);max-height:calc(100dvh - 20px);overflow:auto}
+  #editor,#galleryEditor,#accessDialog,#archiveDataDialog{width:calc(100% - 20px);max-width:calc(100% - 20px);max-height:calc(100dvh - 20px)}
+  #editor{overflow:hidden}
+  #editor[open]{display:flex;flex-direction:column}
+  #editor .edit-header,#editor .edit-footer{flex:none}
+  #styleForm{flex:1;max-height:none;min-height:0;overflow:hidden}
+  #editor .edit-columns{flex:1;min-height:0;overscroll-behavior:contain}
+  #editor .close-editor,#galleryEditor .gallery-editor-close,#accessClose,#archiveDataDialog .archive-data-close{position:static;inset:auto;flex:none;width:44px;height:44px;display:grid;place-items:center;padding:0;border-radius:4px;font:26px/1 Arial,sans-serif}
+  #editor input:not([type=checkbox]),#editor textarea,#editor select,#galleryEditor select,#galleryEditor textarea,#accessKey{font-size:16px;max-width:100%;min-width:0}
+  #editor .image-previews,#galleryPreviews{max-height:none;overflow:visible}
+  #editor .tag-tools{flex-wrap:wrap}
+  #editor .edit-footer #editorStatus{overflow-wrap:anywhere;max-height:25dvh;overflow:auto}
+  #viewer .viewer-close,#galleryViewer .gallery-viewer-close{width:44px;height:44px;display:grid;place-items:center;font-size:23px}
+  #viewer img,#galleryViewer img{max-width:calc(100vw - 20px);max-height:calc(100dvh - 78px)}
+  #viewer .viewer-controls button{min-width:44px;min-height:44px}
+}
+@media(max-width:650px){
+  header{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"brand login" "nav nav";gap:3px 10px;padding:7px 12px}
+  header .brand{grid-area:brand;font-size:21px}
+  header nav{grid-area:nav;display:flex;gap:8px;justify-content:space-between;font-size:11px;letter-spacing:0;border-top:1px solid #ffffff24}
+  header nav a{flex:1;text-align:center;padding:10px 2px}
+  header .cloud-access{grid-area:login;justify-self:end;padding:7px 12px;font-size:11px;min-height:40px}
+  .lab-banner{height:auto;min-height:122px;padding:14px 12px;gap:10px}
+  .lab-brand{padding-right:7px;border:0}
+  .lab-brand h2{font-size:clamp(23px,7vw,42px)}
+  .lab-heading{min-width:0}
+  .lab-heading h2{white-space:normal;font-size:clamp(20px,5.5vw,36px);letter-spacing:.04em}
+  .lab-kicker,.lab-heading p{letter-spacing:.04em;overflow-wrap:anywhere}
+  .lab-issue{display:none}
+  .lab-art{opacity:.22}
+  #cards[data-columns="1"]{grid-template-columns:minmax(0,1fr)}
+  #cards[data-columns="2"],#cards[data-columns="3"],#cards[data-columns="4"]{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  #cards[data-columns] .record{grid-template-columns:minmax(0,1fr)}
+  #cards[data-columns] .lab-picture{width:100%;min-height:0;aspect-ratio:3/4;border-right:0;border-bottom:1px solid #ccc}
+  #cards[data-columns="1"] .lab-picture{aspect-ratio:4/5;max-height:65svh}
+  #cards[data-columns] .record:has(.prompt){grid-column:1/-1}
+  #cards[data-columns] .record:has(.prompt) .lab-picture{aspect-ratio:4/5;max-height:55svh}
+  .catalog .captionbar .toggle{font-size:12px}
+  .catalog .captionbar .fav,.catalog .captionbar .edit-style{min-width:29px;min-height:32px;align-items:center;justify-content:center}
+  .lab-record-info{padding:8px}
+  .lab-record-actions{gap:4px}
+  .catalog .gen-specs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .inspiration-banner{min-height:94px;padding:13px 10px}
+  .inspiration-kicker,.inspiration-banner p{letter-spacing:.04em;overflow-wrap:anywhere}
+  .inspiration-grid{columns:2 130px;column-gap:8px}
+  .inspiration-card{margin-bottom:8px}
+  #editor .edit-columns{padding:12px;gap:14px;grid-template-columns:1fr}
+  #editor .edit-header,#galleryEditor .gallery-editor-head,#accessDialog .edit-header{padding:8px 12px}
+  #editor .edit-header h2,#galleryEditor .gallery-editor-head h2,#accessTitle{font-size:20px;min-width:0;overflow-wrap:anywhere}
+  #editor .edit-footer{flex-wrap:wrap;gap:6px;padding:9px 12px}
+  #editor .edit-footer>div,#editor .edit-footer .save-editor{width:100%}
+  #editor .edit-footer .save-editor{min-height:44px;font-size:13px}
+  #galleryEditor .gallery-editor-body,#accessForm{padding:12px}
+  #galleryEditor .gallery-editor-footer button{min-height:44px;width:100%;white-space:normal}
+  #archiveDataDialog .archive-data-heading{padding:9px 12px}
+}
+@media(max-width:850px) and (max-aspect-ratio:5/4){
+  body.home-screen .hero{container-type:size}
+  #home.hero .headline{font-size:17cqw;top:3.5%;left:5%;text-shadow:3px 5px #151515}
+  #home.hero .headline:after{height:9px;margin-top:3px}
+  #home.hero .stamp{right:4%;top:3%;font-size:clamp(19px,5.5cqw,38px)}
+  #home.hero .stamp small{font-size:clamp(8px,2.4cqw,11px);letter-spacing:1px}
+  #home.hero .intro{left:50%;top:24%;width:max-content;max-width:54%;padding:10px 12px;transform:translateX(-50%) rotate(-2deg);border-left-width:4px;z-index:15}
+  #home.hero .intro h2{font-size:clamp(15px,4cqw,26px);max-width:12em;margin-bottom:8px}
+  #home.hero .intro .enter{font-size:clamp(10px,2.8cqw,15px);padding:10px;letter-spacing:0;max-width:100%}
+  #home.hero #sora-red-front{height:min(40%,58cqw);left:0;top:19%;bottom:auto;z-index:4!important}
+  #home.hero .f3{height:min(33%,48cqw);left:20%;bottom:33%;z-index:5}
+  #home.hero .f7{height:min(36%,52cqw);right:0;top:16%;z-index:2}
+  #home.hero .f5{height:min(38%,55cqw);right:19%;bottom:30%;top:auto;z-index:3}
+  #home.hero .f6{height:min(37%,54cqw);right:0;bottom:27%;top:auto;z-index:6}
+  #home.hero .f1{height:min(54%,73cqw);left:0;bottom:1%;z-index:8}
+  #home.hero .f4{height:min(54%,73cqw);right:0;bottom:1%;z-index:8}
+  #home.hero .label{font-size:clamp(10px,3.3cqw,19px);letter-spacing:.1em;padding:6px 9px;border-bottom-width:3px;white-space:nowrap;z-index:10}
+  #home.hero .soral{left:5%;bottom:7%}
+  #home.hero .harul{right:4%;bottom:4%}
+  #home.hero .barcode{left:4%;bottom:2%;width:clamp(50px,18cqw,105px);height:clamp(20px,6cqw,32px);border-width:3px}
+  #home.hero .slashes{width:37%;right:-6%;bottom:13%;height:8px}
+}
+@media(max-width:850px) and (max-aspect-ratio:5/4) and (min-aspect-ratio:4/5){
+  #home.hero .headline{font-size:min(15cqw,24cqh)}
+  #home.hero .intro{top:26%;max-width:42%}
+  #home.hero .f1,#home.hero .f4{height:min(58%,73cqw);bottom:0}
+}
+@media(max-width:900px) and (max-height:500px) and (orientation:landscape){
+  header{display:flex;flex-wrap:nowrap;min-height:44px;gap:12px;padding:4px 12px}
+  header nav{border:0;justify-content:flex-start;flex:1}
+  header nav a{flex:none}
+  header .cloud-access{min-height:36px}
+  #home.hero .headline{font-size:min(14vw,27svh);top:3%}
+  #home.hero .intro{top:29%;width:auto;max-width:34%;padding:8px}
+  #home.hero .intro h2{font-size:clamp(14px,2.2vw,20px)}
+  #home.hero .intro .enter{font-size:11px;padding:7px}
+  #home.hero .label{font-size:11px;padding:5px 8px;letter-spacing:1px}
+  #home.hero .barcode{width:70px;height:24px}
+}
+@media(max-width:850px){#galleryMenu .view-choice:nth-of-type(n+3){display:none}}
 </style></head><body class="home-screen"><header><a class="brand" href="#home">RATTIGUN®</a><nav><a href="#home" class="active">HOME</a><a class="cloud-editor-only" href="#styles">STYLE INDEX</a><a href="#gallery" id="gallerylink">КАТАЛОГ</a></nav><button id="accessButton" type="button" class="cloud-access">🔒 ВХОД</button><span class="issue">NOVELAI / VOL. 01　 ////</span></header><main><section class="hero" id="home"><div class="hero-grid"></div><span class="vertical">スタイル・アーカイブ</span><div class="stamp"><small>ISSUE</small>#01</div><h1 class="headline">ARCHIVES</h1><img class="figure f1" src="assets/sora-green.webp" alt="Сора в киберпанк-образе"><img id="sora-red-front" class="figure f2" src="assets/sora-red.webp" alt="Сора в красном"><img class="figure f3" src="assets/sora-pink.webp" alt="Сора в прыжке"><img class="figure f4" src="assets/haru-red.webp" alt="Хару в красной куртке"><img class="figure f5" src="assets/haru-mesh.webp" alt="Хару в чёрном топе"><img class="figure f6" src="assets/haru-leather.webp" alt="Хару в кожаной куртке"><img class="figure f7" src="assets/haru-stretch.webp" alt="Хару в сером"><div class="intro"><h2>NovelAI Style Archive</h2><p>Curated prompts, artist mixes<br>and visual experiments.</p><a class="enter" href="#gallery">VIEW GALLERY <span>»</span></a></div><span class="label soral">SORA / ソラ</span><span class="label harul">HARUKI / ハルキ</span><div class="barcode"></div><div class="slashes"></div></section><section id="styles" class="catalog" hidden><div class="lab-banner"><div class="lab-brand"><h2>ARCHIVES</h2><span>STYLE ARCHIVE PROJECT</span></div><div class="lab-heading"><div class="lab-kicker">RATTIGUN / VOL. 01</div><h2>RAT LAB <i>/</i></h2><p>PERSONAL STYLE COLLECTION</p><div class="lab-micro">CURATE　/　CLASSIFY　/　EXPLORE</div></div><div class="lab-art" aria-hidden="true"><img src="assets/haru-red.webp" alt=""></div><div class="lab-issue">ISSUE<br><strong>#01</strong></div></div><div class="lab-command"><div class="command-label"><i>//</i> ARCHIVE COMMAND BAR</div><div class="tools"><input id="search" type="search" placeholder="Поиск по названию, тегам, промпту"><button id="addStyle" style="background:var(--red);color:white;font-weight:bold">＋ Добавить стиль</button><button id="favorites">♡ Избранное</button><select id="sort"><option value="default">По порядку</option><option value="az">По названию</option><option value="new">Сначала новые</option></select></div><div id="cloudStatus" role="status" class="cloud-editor-only"></div></div><div class="lab-workspace"><details class="filterpanel" id="filters" open><summary>КЛАССИФИКАЦИЯ <span id="selected"></span></summary><div class="filter-sub">FILTERS / STYLE ANALYSIS</div><details class="filtergroup model-filter" open><summary class="group-title">Модель NovelAI <span class="group-count" id="modelCount"></span></summary><div id="modelFilters" class="filter-choices"></div></details><div id="groups"></div><button class="tag" id="reset" style="margin-top:14px">Сбросить ×</button></details><div class="lab-results"><div class="lab-results-bar"><div><i>/</i> STYLE ARCHIVE <span id="count"></span></div><span class="lab-micro">画風 / STYLE INDEX</span></div><div class="cards" id="cards"></div></div></div></section><section id="gallery" class="inspiration" hidden><div class="inspiration-banner"><div><div class="inspiration-kicker">RATTIGUN® / RAT LAB / VISUAL COLLECTION</div><h2>CATALOG<i> /</i></h2><p>画集 / ГАЛЕРЕЯ ВДОХНОВЕНИЯ</p></div><div class="inspiration-issue">VISUAL INDEX<br><strong>01</strong></div></div><div class="inspiration-command"><span>// VISUAL ARCHIVE</span><input id="gallerySearch" class="cloud-editor-only" type="search" placeholder="Поиск по названию стиля, тегам, промпту" aria-label="Поиск в каталоге"><button id="galleryAdd" class="cloud-editor-only" type="button">＋ Добавить арт</button></div><div class="inspiration-results"><span>ART COLLECTION / <strong id="galleryCount">000</strong></span><span id="galleryNotice" role="status"></span></div><div id="inspirationCards" class="inspiration-grid"></div></section></main><footer class="footer" hidden><span>RATTIGUN® / ARCHIVES</span><a href="#home">BACK TO HOME ↑</a></footer><dialog id="viewer"><button class="viewer-close" aria-label="Закрыть">✕</button><img alt="Просмотр арта"><div class="viewer-controls" hidden><button type="button" class="viewer-prev" aria-label="Предыдущий арт">‹</button><span class="viewer-count"></span><button type="button" class="viewer-next" aria-label="Следующий арт">›</button></div></dialog><dialog id="editor"><div class="edit-header"><h2 id="editorTitle">NEW STYLE / 新規</h2><span>RAT LAB / ENTRY EDITOR</span><button type="button" class="close-editor" aria-label="Закрыть">✕</button></div><form id="styleForm"><div class="edit-columns"><div class="edit-left"><div class="edit-section">01 / GENERAL DATA</div><label for="newName">Название</label><input id="newName" required maxlength="120"><label for="newImage" id="imageLabel">Примеры стиля</label><label class="file-add" for="newImage">＋ Добавить файлы<input id="newImage" type="file" accept="image/*" multiple></label><p class="note">После загрузки укажи тип каждого арта. Портрет автоматически станет первым. Изображения сохраняются в высоком качестве.</p><div id="imagePreview" class="image-previews" aria-label="Добавленные изображения"></div><div class="edit-section">02 / STYLE PROMPT</div><label for="newPrompt" class="visually-hidden">Стиль / Prompt</label><textarea id="newPrompt" required aria-describedby="duplicateStyleNotice" placeholder="artist:..., painterly, oil painting, rim lighting..."></textarea><p id="duplicateStyleNotice" role="status" aria-live="polite" hidden></p><details id="negativeDetails" class="edit-negative"><summary>NEGATIVE PROMPT / необязательно</summary><textarea id="newNegative" aria-label="Негативный промпт"></textarea></details></div><div class="edit-right"><fieldset class="gen-fieldset"><legend>03 / СОВМЕСТИМОСТЬ МОДЕЛЕЙ</legend><p class="note">Отметь одну или обе модели, для которых подходит стиль.</p><div class="model-family-label">V5 / DIFFUSION</div><div class="model-options"><label class="model-option"><input type="checkbox" name="styleModel" value="V5 Full"> <span>V5 Full · High</span></label><label class="model-option"><input type="checkbox" name="styleModel" value="V5 Full Medium" checked> <span>V5 Full Medium</span></label><label class="model-option"><input type="checkbox" name="styleModel" value="V5 Curated"> <span>V5 Curated</span></label></div><div class="model-family-label">V4.5 / DIFFUSION</div><div class="model-options"><label class="model-option"><input type="checkbox" name="styleModel" value="V4.5 Full"> <span>V4.5 Full</span></label><label class="model-option"><input type="checkbox" name="styleModel" value="V4.5 Curated"> <span>V4.5 Curated</span></label></div></fieldset><fieldset class="gen-fieldset"><legend>04 / ПАРАМЕТРЫ ГЕНЕРАЦИИ</legend><label class="known-generation"><input type="checkbox" id="genKnown" checked> Параметры генерации указаны</label><div class="gen-grid"><label for="genSampler">Сэмплер<input id="genSampler" list="samplerOptions" value="k_euler_ancestral" required maxlength="80"></label><datalist id="samplerOptions"><option value="k_euler_ancestral"><option value="k_euler"><option value="k_dpmpp_2s_ancestral"><option value="k_dpmpp_2m"><option value="k_dpmpp_2m_sde"><option value="k_dpmpp_sde"></datalist><label for="genScheduler">Scheduler<select id="genScheduler" required><option value="native">native</option><option value="karras" selected>karras</option><option value="exponential">exponential</option><option value="polyexponential">polyexponential</option></select></label><label for="genSteps">Шаги<input id="genSteps" type="number" min="1" step="1" value="14" required></label><label for="genCfg">Prompt Guidance · CFG Scale<input id="genCfg" type="number" min="0" step="any" value="5" required></label><label for="genRescale">CFG Rescale<input id="genRescale" type="number" min="0" step="any" value="0" required></label></div><p class="note">Это параметры для справки, сайт не запускает генерацию. Для V5 Full Medium NovelAI использует 14 шагов и Euler Ancestral.</p><button id="resetGen" type="button">↻ Вернуть параметры по умолчанию</button></fieldset><div class="edit-section">05 / AUTO TAGS <span id="tagTotal"></span></div><div id="autoTags" class="editor-tags"></div><div class="tag-tools"><button type="button" id="showTagPicker" aria-expanded="false">＋ Тег</button><button type="button" id="retag">↻ Определить заново</button></div><div id="tagPicker" hidden><div id="tagCategories"></div><div id="tagChoices"></div></div></div></div><div class="edit-footer"><div><span>ARCHIVES / SHARED DATABASE</span><p id="editorStatus" role="status"></p></div><button class="save-editor" type="submit">СОХРАНИТЬ СТИЛЬ</button></div></form></dialog><dialog id="galleryEditor" aria-labelledby="galleryEditorTitle"><div class="gallery-editor-head"><h2 id="galleryEditorTitle">NEW ART / 新規</h2><button class="gallery-editor-close" type="button" aria-label="Закрыть">×</button></div><form id="galleryForm"><div class="gallery-editor-body"><label for="galleryStyle">Стиль из библиотеки</label><select id="galleryStyle" required></select><p class="gallery-help">Выбери существующий стиль — вся его информация подтянется автоматически.</p><label for="galleryFiles" class="gallery-file-label">＋ Добавить файлы<input id="galleryFiles" type="file" accept="image/*" multiple></label><div id="galleryPreviews"></div><p class="gallery-help">Можно добавить несколько артов одного стиля. Для каждого изображения можно вставить свой полный промпт, использованный при генерации.</p><p id="galleryEditorStatus" role="status"></p></div><div class="gallery-editor-footer"><button type="submit" id="gallerySave">СОХРАНИТЬ В КАТАЛОГ ↗</button></div></form></dialog><dialog id="galleryViewer"><button class="gallery-viewer-close" type="button" aria-label="Закрыть">×</button><img alt="Просмотр арта"></dialog><dialog id="accessDialog" aria-labelledby="accessTitle"><div class="edit-header"><h2 id="accessTitle">RAT LAB / ACCESS</h2><button id="accessClose" type="button" aria-label="Закрыть">×</button></div><form id="accessForm"><label for="accessKey">ПЕРСОНАЛЬНЫЙ КЛЮЧ</label><input id="accessKey" type="password" required autocomplete="off" spellcheck="false" placeholder="ACCESS KEY" maxlength="64"><p class="note">Вход сохраняется при обновлении этой вкладки. На общем компьютере нажимай «Выйти» после работы.</p><p id="accessError" role="status"></p><button id="accessSubmit" type="submit">UNLOCK ARCHIVE ↗</button></form></dialog><script>const STYLES=[];</script><script>
 const groups={'Рисовка':['Реализм','Полуреализм','Аниме','Манга','Стилизация'],'Техника':['Масло','Акварель','Гуашь','Тушь','Карандаш','Цифровая живопись'],'Мазки / текстура':['Крупные мазки','Мелкие мазки','Гладкий шейдинг','Зернистость','Живописность'],'Лайн':['Чёрный лайн','Цветной лайн','Тонкий лайн','Грубый лайн','Без лайна','Скетч'],'Цветность':['Ч/Б','Цветной'],'Освещение':['Мягкое','Контрастное','Контровое','Рассеянное','Драматическое','Выразительные блики']};const $=s=>document.querySelector(s);let selected=new Set(),opened=new Set(),favorites=new Set(),only=false;try{favorites=new Set(JSON.parse(localStorage.getItem('archive-favorites')||'[]'))}catch{};const baseStyles=[];let localStyles=[],deletedIds=new Set();
 const API='https://ratlab-api.helengples.workers.dev';
@@ -425,14 +557,16 @@ async function persistStyles(next){await cloudCommit(next,inspirationArts)}
  const button=el('button','','');button.id='galleryView';button.type='button';button.title='Формат галереи';button.setAttribute('aria-label','Формат галереи');button.setAttribute('aria-expanded','false');button.setAttribute('aria-controls','galleryMenu');$('.tools').append(button);
  const menu=el('div','','');menu.id='galleryMenu';menu.setAttribute('role','group');menu.setAttribute('aria-label','Количество карточек в ряд');menu.hidden=true;menu.append(el('div','view-label','VIEW / ФОРМАТ ГАЛЕРЕИ'));document.body.append(menu);
  let choices=[];
- function apply(n){columns=n;grid.dataset.columns=String(n);grid.style.setProperty('--gallery-columns',n);button.innerHTML=svg(n);button.title='Формат галереи: '+n+' в ряд';choices.forEach((b,i)=>b.setAttribute('aria-pressed',String(i+1===n)));try{localStorage.setItem(key,String(n))}catch{}}
+ const effectiveColumns=()=>matchMedia('(max-width:850px)').matches?Math.min(columns,2):columns;
+ function syncViewButton(){const n=effectiveColumns();button.innerHTML=svg(n);button.title='Формат галереи: '+n+' в ряд';choices.forEach((b,i)=>b.setAttribute('aria-pressed',String(i+1===n)))}
+ function apply(n){columns=n;grid.dataset.columns=String(n);grid.style.setProperty('--gallery-columns',n);syncViewButton();try{localStorage.setItem(key,String(n))}catch{}}
  function close(focus=false){menu.hidden=true;button.setAttribute('aria-expanded','false');if(focus)button.focus()}
  function position(){let rect=button.getBoundingClientRect();menu.style.left=Math.max(8,Math.min(innerWidth-menu.offsetWidth-8,rect.right-menu.offsetWidth))+'px';menu.style.top=(rect.bottom+7+menu.offsetHeight<=innerHeight?rect.bottom+7:Math.max(8,rect.top-menu.offsetHeight-7))+'px'}
  for(let n=1;n<=4;n++){let choice=el('button','view-choice');choice.type='button';choice.innerHTML=svg(n);choice.append(document.createTextNode(n===1?'1 стиль в ряд':n+' стиля в ряд'));choice.onclick=()=>{apply(n);close(true)};choices.push(choice);menu.append(choice)}
- button.onclick=()=>{if(!menu.hidden){close();return}menu.hidden=false;button.setAttribute('aria-expanded','true');position();choices[columns-1].focus()};
+ button.onclick=()=>{if(!menu.hidden){close();return}menu.hidden=false;button.setAttribute('aria-expanded','true');position();choices[effectiveColumns()-1].focus()};
  document.addEventListener('pointerdown',e=>{if(!menu.hidden&&!menu.contains(e.target)&&!button.contains(e.target))close()});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){e.preventDefault();close(true)}});
- window.addEventListener('resize',()=>{if(!menu.hidden)position()});
+ window.addEventListener('resize',()=>{syncViewButton();if(!menu.hidden)position()});
  window.addEventListener('scroll',()=>{if(!menu.hidden)close()},{passive:true});
  window.addEventListener('hashchange',()=>close());
  apply(columns);
